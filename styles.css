@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial}
+header{padding:16px 20px;background:linear-gradient(90deg,#0ea5e9,#22d3ee);color:#fff;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:20px} .subtitle{margin:4px 0 0;opacity:.9}
+main{padding:16px;max-width:960px;margin:0 auto}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 14px 8px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12px;color:#111827}
+input,select{padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;background:#f9fafb}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{border:none;background:#0ea5e9;color:#fff;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+button.ghost{background:#f3f4f6;color:#111}
+.print-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.doc{border:1px dashed #cbd5e1;border-radius:10px;padding:16px;background:#fff;min-height:340px;white-space:pre-wrap;line-height:1.35}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #eee;font-size:13px}
+footer{padding:14px 16px;color:#6b7280;font-size:12px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+@media print{header, .card:not(:last-child), .actions, footer{display:none} body{background:#fff} .doc{border:none} main{padding:0}}

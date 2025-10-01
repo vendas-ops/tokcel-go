@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TokCel Go — Contratos Rápidos</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9"/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>TokCel Go</h1>
+    <p class="subtitle">Aluguel • Venda • Proteção — rápido no celular</p>
+    <button id="installBtn" class="ghost" hidden>Instalar app</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Dados do cliente</h2>
+      <div class="grid">
+        <label>Nome<input id="nome"></label>
+        <label>CPF<input id="cpf"></label>
+        <label>WhatsApp<input id="whatsapp" placeholder="6299..."></label>
+        <label>E-mail<input id="email"></label>
+        <label>Endereço<input id="endereco"></label>
+        <label>Cidade<input id="cidade"></label>
+        <label>UF<input id="uf" maxlength="2"></label>
+        <label>CEP<input id="cep"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Aparelho</h2>
+      <div class="grid">
+        <label>Marca<input id="marca"></label>
+        <label>Modelo<input id="modelo"></label>
+        <label>IMEI<input id="imei"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Operação</h2>
+      <div class="grid">
+        <label>Tipo
+          <select id="operacao">
+            <option value="aluguel">Aluguel</option>
+            <option value="venda">Venda</option>
+          </select>
+        </label>
+        <label>Valor mensal (aluguel)<input id="valor_mensal" type="number" step="0.01" /></label>
+        <label>Dia vencimento<input id="dia_venc" type="number" min="1" max="28" /></label>
+        <label>Valor proteção (R$)<input id="valor_protecao" type="number" step="0.01" /></label>
+        <label>Valor do aparelho (venda)<input id="valor_aparelho" type="number" step="0.01" /></label>
+        <label>Data assinatura<input id="data_ass" type="date" /></label>
+        <label>Link de assinatura<input id="link_ass"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ações</h2>
+      <div class="actions">
+        <button id="gerarContrato">Gerar contrato</button>
+        <button id="gerarPlano">Gerar plano proteção</button>
+        <button id="gerarManual">Gerar termo ciência</button>
+        <button id="abrirWhats">WhatsApp cobrança</button>
+        <button id="salvarRegistro" class="ghost">Salvar registro</button>
+        <button id="exportarCSV" class="ghost">Exportar CSV</button>
+        <button id="limpar" class="ghost">Limpar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="print-controls">
+        <span>Pré-visualização • use <b>Imprimir → PDF</b></span>
+        <button onclick="window.print()" class="ghost">Imprimir / PDF</button>
+      </div>
+      <article id="preview" class="doc"></article>
+    </section>
+
+    <section class="card">
+      <h2>Registros recentes</h2>
+      <table id="tabela">
+        <thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Modelo</th><th>Valor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>TOKCEL – BACURI SERVIÇOS • CNPJ 33.976.760/0001-21 • Rua 13 de Maio, Vila Santa Isabel, Palestina do Pará – PA</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
